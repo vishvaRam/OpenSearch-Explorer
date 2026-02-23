@@ -1,0 +1,14 @@
+services:
+  opensearch-explorer:
+    build: .
+    container_name: opensearch-explorer
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1      # real-time stdout logs
+      - PYTHONDONTWRITEBYTECODE=1
+
+    stdin_open: true
+    tty: true
